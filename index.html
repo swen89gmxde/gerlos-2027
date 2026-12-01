@@ -13,6 +13,7 @@
 
 .hero-ranking{display:inline-flex;margin-top:18px;background:var(--gold);color:var(--ink);border:0}
 .variant-list{margin:12px 0;display:grid;gap:0}.variant-list>div{padding:9px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px}.variant-list dt{font-weight:650}.variant-list dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;font-weight:750}.variant-list .comparison{grid-column:1/-1;text-align:left;color:var(--muted);font-size:.9rem;font-weight:400}.variant details{font-size:.87rem;color:var(--muted);margin:10px 0}.variant details summary{cursor:pointer;font-weight:650}.variant details summary:after{content:none}.ranking-row:target{outline:2px solid var(--green);outline-offset:-2px}.ranking-row h3{margin-bottom:.35rem}.rank-reason{font-size:1.04rem}.rank-reason strong{color:var(--green)}@media(max-width:460px){.variant-list>div{grid-template-columns:1fr}.variant-list dd{text-align:left}}
+.plan-help{margin:0 0 16px;color:var(--muted);max-width:70ch}.plan-half{min-width:0}.plan-half-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:9px}.plan-half .slot+.slot{margin-top:10px}.plan-tools,.plan-dialog-actions{display:flex;gap:8px;flex-wrap:wrap}.plan-tools{margin:10px 0}.plan-tools .btn,.plan-half-head .btn{min-height:40px;padding:7px 12px}.plan-half-head .btn{color:var(--green)}.plan-empty{padding:16px;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}.plan-done{background:#f3f8f4}.plan-done details>summary,.plan-original>summary{cursor:pointer;color:var(--green);font-weight:650}.plan-done details>summary::after,.plan-original>summary::after{content:none}.plan-closed{margin-left:6px}.plan-warning{padding:9px 12px;background:#fff3dc;border-radius:8px}.plan-day-hint{margin-bottom:14px}.plan-dialog-actions{justify-content:flex-end;margin-top:22px}#planStatus:not(:empty){padding:10px 14px;margin-bottom:14px;background:var(--pale);border-radius:8px}#planDialog{width:min(440px,calc(100% - 32px));max-height:85dvh;border:1px solid var(--line);border-radius:16px;padding:22px;color:var(--ink);box-shadow:var(--shadow)}#planDialog::backdrop{background:#102b2cc2}#planDialog h3{margin:0;font-size:1.35rem}#planContext{color:var(--muted);margin:4px 0 15px}#planDialog label{display:block;font-weight:650;margin-top:14px}#planDialog [hidden]{display:none}#planDialog select{margin-top:4px;background:white;color:var(--ink);width:100%;height:auto;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:6px}#planApply:disabled{opacity:.5;cursor:default}@media print{.plan-tools,.plan-half-head button,.plan-help,#planDialog,#planStatus{display:none}}
 </style>
 </head>
 <body>
@@ -25,7 +26,23 @@
 <article class="box"><span class="label">TopCard / Free Mountain Card</span><strong class="big">2 Gondeln</strong><p>Isskogelbahn und Dorfbahn Königsleiten laut Hotel kostenlos und unbegrenzt. Wanderbus 4094 ebenfalls inkludiert; Hochseilgarten ermäßigt.</p><p><span class="tag warn">Konditionen 2027 bestätigen</span></p><div class="links"><a class="btn" href="https://www.zillertalarena.com/zell-gerlos/topcard/" target="_blank" rel="noopener">Gästekarte</a></div></article></div>
 <div class="notice"><b>Unsere Tourenregeln:</b> Nur offiziell freigegebene MTB-Strecken, leicht bis mittel, maximal 30 km und 1.000 hm pro Tag, keine geplanten Schiebestücke oder groben Trails. Einkehr nur mit Google-Wert über 4,0. Tourismuslevel sind eine qualitative Einschätzung, keine Besucherstatistik.</div></section>
 <section class="section" id="wetter"><h2>Bergwetter & Urlaubsprognose</h2><p class="sub">Wetterdaten werden automatisch für Gerlos und das Tauernhaus geladen, sobald die Reisedaten im maximal 16-tägigen Vorhersagefenster liegen. Bis dahin gibt es bewusst keine erfundenen Tageswerte.</p><div class="box"><div class="topline"><b id="weatherStatus" aria-live="polite">Prognose noch nicht verfügbar</b><button class="btn" id="refreshWeather">Wetter aktualisieren</button></div><div class="weathergrid" id="forecast"></div><div class="climate"><div><span class="label">Historisches Augustmittel</span><b>13 °C</b><small>Monatsmittel, Gerlos auf 1.250 m; nicht Tagesmaximum</small></div><div><span class="label">August-Niederschlag</span><b>174 mm</b><small>Historisches Monatsmittel; kein Prognosewert</small></div></div><div class="links"><a class="btn" href="https://tirolatlas.uibk.ac.at/media/graphics/lieth/pdf/1390170_de.pdf" target="_blank" rel="noopener">Klimadiagramm</a><a class="btn" href="https://www.alpenverein.at/huetten/1256.php" target="_blank" rel="noopener">Bergwetter Tauernhaus</a><a class="btn" href="https://www.zillertalarena.com/gerlos/service/wetter/" target="_blank" rel="noopener">Region & Wetter</a></div><p class="sub" style="margin:12px 0 0">Quelle Prognose: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. Für Bergtouren Wetterwarnungen und Gewitterlage separat kontrollieren; bei Gewitter keine Gipfel- oder Zipline-Aktivität.</p></div></section>
-<section class="section" id="tage"><div class="topline"><h2>Tagesprogramm</h2><button class="btn" id="toggleDays">Alle Tage öffnen</button></div><p class="sub">Vormittags aktiv, nachmittags eine zweite Aktivität. Zwischen den Blöcken eine kurze Einkehr- oder Hotelpause. Die Vorschläge bleiben flexibel; unterschiedliche Almen-Termine müssen 2027 nochmals bestätigt werden.</p><div id="days"></div></section>
+<section class="section" id="tage"><div class="topline"><h2>Tagesprogramm</h2><button class="btn" id="toggleDays">Alle Tage öffnen</button></div><p class="sub">Vormittags aktiv, nachmittags eine zweite Aktivität. Zwischen den Blöcken eine kurze Einkehr- oder Hotelpause. Die Vorschläge bleiben flexibel; unterschiedliche Almen-Termine müssen 2027 nochmals bestätigt werden.</p><p class="plan-help">Je Halbtag könnt ihr mehrere Touren einfügen. Über „Ändern“ lassen sie sich verschieben, tauschen oder ersetzen. Abgeschlossene Touren bleiben im Plan. Änderungen werden in diesem Browser gespeichert.</p>
+<div id="planStatus" role="status" aria-live="polite"></div><div id="days"></div>
+<dialog id="planDialog" aria-labelledby="planDialogTitle">
+  <form id="planForm">
+    <h3 id="planDialogTitle"></h3><p id="planContext"></p>
+    <label id="planActionField">Was möchtet ihr tun?
+      <select id="planAction">
+        <option value="move">Auf einen anderen Halbtag verschieben</option>
+        <option value="swap">Mit einem Programmpunkt tauschen</option>
+        <option value="replace">Durch eine andere Tour ersetzen</option>
+        <option value="remove">Aus diesem Halbtag entfernen</option>
+      </select>
+    </label>
+    <label id="planTargetField"><span id="planTargetLabel"></span><select id="planTarget"></select></label>
+    <div class="plan-dialog-actions"><button type="button" class="btn" id="planCancel">Abbrechen</button><button type="submit" class="btn primary" id="planApply">Einfügen</button></div>
+  </form>
+</dialog></section>
 <section class="section" id="touren"><h2>Tourenbibliothek</h2><p class="sub">Alle ausgewiesenen Radstrecken mit offiziellen Karten/GPX. Streckenwerte gelten ab dem publizierten Start; Tages-Gesamtstrecke vor Ort prüfen. Anfahrtskilometer = einfache Straßenentfernung ab Innertalerhof (OSM/OSRM, gerundet). Alle Maps-Navigationslinks starten am aktuellen Standort. Für die eigentliche E-Bike-Strecke gilt die offizielle Karte/GPX – Google Maps zeigt nur eine Zielroute. Für die Anfahrt zuerst den Auto-Link, am Parkplatz dann den Bike-/Wander-Link verwenden.</p><div class="filters" id="routeFilters"><button class="filter active" data-type="all">Alle</button><button class="filter" data-type="bike">E-Bike</button><button class="filter" data-type="walk">Wandern</button><button class="filter" data-type="gondola">Gondel</button></div><div style="height:14px"></div><div id="routes"></div></section>
 <section class="section" id="ranking"><h2>MTB-Community-Ranking</h2><p class="sub">Welche der geplanten Täler begeistern andere Biker besonders? Orientierung nach veröffentlichten Komoot-Radfahrerzahlen und Bewertungen. Wo keine vergleichbare MTB-Gesamttour bewertet ist, sind Strecken- und Hütten-Highlights nur ein schwächeres Indiz. Die Reihenfolge ist daher eine begründete Einschätzung, keine offizielle Bestenliste.</p><div class="notice"><b>Für unsere Familie:</b> Schönachtal ist die beste unkomplizierte Genussrunde. Wildgerlostal ist der Community-Publikumsliebling, bleibt aber bis zur Prüfung der offiziellen Uferpassage bedingt geeignet. Die Community-Strecken selbst sind keine Freigabe und werden nicht als alternative GPX empfohlen.</div><div id="rankingRows"></div><p class="sub" style="margin-top:12px">Stand 01.12.2026 · Komoot-Werte aus öffentlich zugänglichen Touren/Highlights, können sich ändern. Die Kilometer und Höhenmeter im Ranking stammen aus unseren offiziellen Tourdaten, nicht aus den Community-Varianten.</p></section>
 <section class="section" id="almen"><h2>Unsere Einkehrmöglichkeiten</h2><p class="sub">Originalfotos der jeweiligen Hütten, Google-Bewertungen aus öffentlich zugänglichen Übersichten, recherchiert 2026. Nur Werte über 4,0; Sommerzeiten für 2027 und Google-Einträge kurz vor Abreise prüfen. Die Alm-Namen in den Touren springen direkt zu diesen Detailkarten.</p><div class="filters" id="almFilters"><button class="filter active" data-val="all">Alle Almen</button><button class="filter" data-val="low">Wenig Tourismus</button><button class="filter" data-val="high">Beliebte Stopps</button><button class="filter" data-val="uncertain">Ruhetag offen</button></div><div style="height:14px"></div><div class="grid" id="alms"></div></section>
@@ -61,7 +78,7 @@ return html+'</div>'}
 
 const routes=[
 {id:'krumm',type:'bike',name:'Krummbachtal',nr:'445',km:'9 km / Variante 14,4 km',hm:'205 / 368 hm',level:'mittel',t:1,desc:'Asphalt und Schotter, moderate Steigungen. Vorbei an der Isskogelbahn ins Innertal; geradeaus zur Krummbachrast, optional Prölleralm. Offizielle Online- und Broschürenwerte unterscheiden sich.',food:'Krummbachrast 5,0 (kleine Stichprobe), Prölleralm 4,3.',url:'https://www.zillertalarena.com/gerlos/sommer/bikeregion/bike-hike/detail/445-krummbachtal/',start:'Musikpavillon Gerlos',mode:'bicycling',extra:'Hotel liegt bereits in Innertal; Anschluss offiziell prüfen.'},
-{id:'schwarz',type:'bike',name:'Schwarzachtal',nr:'4012',km:'17,5 km',hm:'329 hm',level:'mittel',t:2,desc:'Vom Musikpavillon entlang des Gerlosbachs über Gmünd und Stausee. Breiter Schotterweg, letzter Anstieg steiler. Keine geplanten Trailpassagen. Freitag statt Sonntag, weil sonntags Frühschoppen.',food:'Schwarzachalm (Google-Zuordnung nochmals prüfen), Küche 11–15:30 Uhr.',url:'https://www.zillertalarena.com/sommer/bikeregion/biketouren/detail/4012-schwarzachtal/',start:'Musikpavillon Gerlos',mode:'bicycling',extra:'Alternative zu Fuß ab offiziell genanntem Parkplatz Kühle Rast.',park:'Parkplatz Kühle Rast Gerlos'},
+{id:'schwarz',type:'bike',name:'Schwarzachtal',nr:'4012',km:'17,5 km',hm:'329 hm',level:'mittel',t:2,desc:'Vom Musikpavillon entlang des Gerlosbachs über Gmünd und Stausee. Breiter Schotterweg, letzter Anstieg steiler. Keine geplanten Trailpassagen. Sonntags findet auf der Alm ein Frühschoppen statt.',food:'Schwarzachalm (Google-Zuordnung nochmals prüfen), Küche 11–15:30 Uhr.',url:'https://www.zillertalarena.com/sommer/bikeregion/biketouren/detail/4012-schwarzachtal/',start:'Musikpavillon Gerlos',mode:'bicycling',extra:'Alternative zu Fuß ab offiziell genanntem Parkplatz Kühle Rast.',park:'Parkplatz Kühle Rast Gerlos'},
 {id:'schoen',type:'bike',name:'Schönachtal',nr:'450',km:'11,1 km',hm:'213 hm',level:'leicht',t:2,desc:'Gut befahrbarer, mäßig ansteigender Schotterweg zur Issalm. Viel Alpenpanorama. Keine Verlängerung zur Stackerlalm (schwer).',food:'Lackenalm 4,6, Jörgleralm 4,7.',url:'https://www.zillertalarena.com/gerlos/sommer/bikeregion/detail/450-schoenachtal/',start:'Musikpavillon Gerlos',mode:'bicycling'},
 {id:'wild',type:'bike',name:'Wildgerlostal & Durlassboden',nr:'4028',km:'26,1 km',hm:'656 hm',level:'mittel · bedingt',t:2,desc:'Über Auerschlag, Forstwege, Bärschlagalm, Finkau und Seestüberl. Der offizielle Rundweg enthält einen schmaleren Ufer-Wanderweg. Für weniger erfahrene Mitfahrer erst nach Bestätigung durch Tourismusbüro/aktuelle Wegprüfung freigeben. Sonst nicht erzwingen: zu Fuß oder sichere Hin-/Rückfahrt auf freigegebenem Forstweg erst nach Distanzprüfung.',food:'Bärschlagalm 4,4, Finkau 4,4, Seestüberl 4,7.',url:'https://www.zillertalarena.com/gerlos/sommer/bikeregion/detail/4028-wildgerlostal/',start:'Musikpavillon Gerlos',mode:'bicycling',extra:'Nicht verbindlich bis technische Beschaffenheit und Hotel-Gesamtstrecke geklärt.'},
 {id:'wimmer',type:'walk',name:'Wimmertal',nr:'6',km:'flexibel; offiziell 12 km',hm:'165 hm bis zur Alm',level:'familiengeeignet',t:1,desc:'Grüne Almwiesen und Wimmerbach. Vom Gegenüber des Hotels Kröller kurzes steileres Stück, dann gemütlich bis zur Wimmertalalm. Die offiziellen 12 km / 2 h wirken für den kurzen Almzustieg widersprüchlich; vor Ort GPX bzw. Gehzeit prüfen. Keine nachgewiesene Bike-Freigabe.',food:'Wimmertalalm 4,8; kurze Wanderung bis zur Einkehr.',url:'https://www.zillertalarena.com/gerlos/sommer/wandergebiet/detail/wimmertal-nr-6/',park:'Parkplatz Wimmertalalm Gerlos Gmünd',extra:'Offizieller Parkplatz am Taleingang; auch Bus 4094 nach Gerlos-Gmünd.'},
@@ -85,7 +102,6 @@ const alms=[
 ['Seestüberl','Durlassboden','4,7','10:00–19:30','Montag',3,false,'Direkt auf der Dammkrone, Blick über den See.',imgZ+'Seestueber_31463a920caaf28dccddc7efd255c486.jpg','https://www.zillertalarena.com/gerlos/der-ort/essen-trinken/detail/infrastructure/seestueberl-1410-m-gerlos/','https://de.restaurantguru.com/Seestueberl-Gerlos','Seestüberl Durlassboden'],
 ['Latschenalm','Isskogel','4,4','09:00–17:00 · Küche 11–15:00','Mittwoch',3,false,'Spielgelände, Tiere, Latschensee.','https://www.latschenalm.com/fileadmin/_processed_/c/a/csm_20200720_084208_938a1c7be7.jpg','https://www.latschenalm.com/','https://de.restaurantguru.com/Latschenalm-Gerlos','Latschenalm Gerlos']
 ];
-const slot=(label,title,desc,t,links='',variant='')=>'<div class="slot"><span class="label">'+label+'</span><h3>'+almLinks(title)+'</h3>'+tourism(t)+'<p>'+almLinks(desc)+'</p><div class="links">'+links+'</div>'+variant+'</div>';
 const dayData=[
 ['Do','12.08.','Ankommen & Krummbachtal','Einrollen · ruhige Alm','Anreise, Gepäck und Räder','Anreise und Check-in; abhängig von Ankunftszeit.',1,maplink('Innertalerhof Gerlos','driving','Maps · zum Hotel'), 'Krummbachtal · MTB 445','9 km / 205 hm, längere Variante 14,4 km / 368 hm. Krummbachrast oder Prölleralm.',1,'krumm','Bei später Ankunft kurzer Spaziergang zum Gerlosbach statt Tour.'],
 ['Fr','13.08.','Schwarzachtal & Wimmertal','Zwei Seitentäler · Almen','Schwarzachtal · MTB 4012','17,5 km / 329 hm. Einkehr auf der Schwarzachalm frühestens ab 11 Uhr und nur bei qualifiziertem Google-Wert; Freitag ohne Sonntagsmusik.',2,'schwarz','Wimmertal · zu Fuß','Gemütlicher Weg bis zur Wimmertalalm. Autofahrt zum offiziellen Taleingang oder Bus 4094.',1,'wimmer','Waldspielplatz / Erlebnisreichweg bei Erschöpfung; Wimmertal bei gutem Wetter verschiebbar.'],
@@ -204,7 +220,6 @@ const alternateDays=[
  [],
  [['Parkplatz P5 Krimmler Wasserfälle','driving','Maps · Auto zu P5'],['Krimmler Wasserfälle Eingang','walking','Maps · anschließend zum Wasserfall-Eingang']]
 ];
-document.getElementById('days').innerHTML=dayData.map((d,i)=>'<details class="day" '+(i===0?'open':'')+'><summary><div class="date">'+d[0]+'<span>'+d[1]+'</span></div><div class="daytitle"><strong>'+d[2]+'</strong><small>'+d[3]+'</small></div></summary><div class="content"><div class="slots">'+slot('Vormittag',d[4],d[5],d[6],resolve(d[7]),resolveVariants(d[7]))+slot('Nachmittag',d[8],d[9],d[10],resolve(d[11]),resolveVariants(d[11]))+'</div><div class="alt"><b>Flexibel:</b> '+almLinks(d[12])+(alternateDays[i].length?'<div class="links">'+alternateDays[i].map(n=>maplink(...n)).join('')+'</div>':'')+'</div></div></details>').join('');
 const ranking=[
  ['wild','1','4,8 / 5 · 295 Bewertungen · 935 Radfahrer','Biker heben den Wechsel vom weiten Blick über den Durlassboden-Stausee zum Gletscherbach mit seinen Stromschnellen im Hochtal hervor.','https://www.komoot.com/de-de/smarttour/21265558','Die bewertete Runde ist 31,3 km lang und enthält Stufen. Für unseren Plan kommt die offizielle MTB 4028 infrage, sobald die Uferpassage geklärt ist.','warn'],
  ['tauern','2','4,8 / 5 · 68 Bewertungen · 320 Radfahrer','Am Achentalweg fährt man neben dem türkisfarbenen Wasser der Ache. In den Erfahrungsberichten werden der Schotterweg am Bach und die Einkehr im alten Tauernhaus hervorgehoben.','https://www.komoot.com/de-de/smarttour/e2321079197/krimmler-achental','Starkes Signal für Achental-Variante; Komoot stuft sie schwer ein. Unser Teilstück bis Tauernhaus separat prüfen, keine automatische Freigabe.','warn'],
@@ -235,6 +250,248 @@ const optionFeet={
 function optionNav(o){if(o[6]!=='driving')return maplink(o[5],o[6],'Maps · zu Fuß zum Treffpunkt')+maplink('Dorfbahn Gerlos Parkplatz','driving','Optional · Auto zur Dorfbahn');
 return '<div class="approach"><div class="approach-line"><span class="step-num">1</span><div><strong>Auto · '+parking[o[5]].name+'</strong><small>Ca. '+parking[o[5]].km+' km ab Hotel</small>'+maplink(o[5],'driving','Maps · Auto zum Parkplatz')+'</div></div><div class="approach-line"><span class="step-num">2</span><div><strong>Zu Fuß ab Parkplatz</strong>'+maplink(optionFeet[o[0]],'walking','Maps · zum Ziel')+'</div></div></div>'}
 document.getElementById('options').innerHTML=opts.map(o=>'<article class="box"><span class="label">'+o[1]+'</span><h3 style="margin:6px 0">'+o[0]+'</h3>'+tourism(o[3])+'<p>'+almLinks(o[2])+'</p><div class="links">'+link(o[4],'Infos',true)+optionNav(o)+'</div></article>').join('');
+const halfNames = ['Vormittag', 'Nachmittag'];
+const dayNames = ['Donnerstag','Freitag','Samstag','Sonntag','Montag','Dienstag'];
+const halfCount = dayData.length * 2;
+const catalog = new Map();
+const planStore = 'gerlos-2027-tagesplan-v1';
+const activityGroups = {bike:'E-Bike', walk:'Wanderungen', gondola:'Gondeltage'};
+for (const r of routes) {
+  catalog.set(r.id, {
+    name:r.name, group:activityGroups[r.type], type:r.type, tourism:r.t,
+    description:r.km + ' · ' + r.hm + '. ' + r.desc,
+    links:routeButtons(r), detail:variantCards(r), food:r.food, note:r.extra || ''
+  });
+}
+const optionIds = ['flyingfox','hochseilgarten','waldspielplatz','tretboot','klamm','koenig','wasserwelten'];
+opts.forEach((o, i) => {
+  const key = optionIds[i];
+  if (!catalog.has(key)) catalog.set(key, {
+    name:o[0], group:'Erlebnisse', tourism:o[3], description:o[2],
+    links:link(o[4],'Infos',true) + optionNav(o), detail:'', food:'', note:''
+  });
+});
+catalog.set('schwarz-zu-fuss', {
+  name:'Schwarzachtal zu Fuß ab Kühle Rast', group:'Wanderungen', tourism:2,
+  description:'Ca. 4,9 km und 170 hm ab Waldparkplatz, hin und zurück.',
+  links:'', detail:variantCards(routes.find(r=>r.id==='schwarz')), food:routes.find(r=>r.id==='schwarz').food, note:''
+});
+const baseKeys = ['anreise','krumm','schwarz','wimmer','iss','schoen','wild','flyingfox','transfer','tauern','rueckweg','heimreise'];
+const original = baseKeys.map((key, slot) => {
+  const day = dayData[Math.floor(slot/2)];
+  const offset = slot%2 ? 8 : 4;
+  const item = {name:day[offset], description:day[offset+1], tourism:day[offset+2], links:resolve(day[offset+3]), detail:resolveVariants(day[offset+3])};
+  if (!catalog.has(key)) catalog.set(key, {...item, group:'Reiseprogramm', food:'', note:''});
+  return item;
+});
+const defaultPlan = () => baseKeys.map((key,slot) => ({id:'start-'+slot,key,slot,done:false}));
+function readPlan() {
+  const data = localStorage.getItem(planStore);
+  if (!data) return defaultPlan();
+  const entries = JSON.parse(data);
+  const ids = new Set();
+  if (!Array.isArray(entries) || !entries.every(e => {
+    if (!e || typeof e.id !== 'string' || !/^[a-z0-9-]+$/.test(e.id) || ids.has(e.id) ||
+        !catalog.has(e.key) || !Number.isInteger(e.slot) || e.slot<0 || e.slot>=halfCount || typeof e.done!=='boolean') return false;
+    ids.add(e.id);
+    return true;
+  })) throw new Error('Ungültiger Tagesplan');
+  return entries;
+}
+const planStatus = document.getElementById('planStatus');
+let plan = defaultPlan();
+let temporaryPlan = false;
+try { plan = readPlan(); } catch { temporaryPlan = true; planStatus.textContent = 'Der gespeicherte Plan lässt sich hier nicht laden. Ihr könnt den Tagesplan für diese Sitzung bearbeiten.'; }
+
+function halfLabel(slot) {
+  const d = dayData[Math.floor(slot/2)];
+  return d[0] + ' ' + d[1] + ' · ' + halfNames[slot%2];
+}
+function activityFor(e) {
+  return baseKeys[e.slot] === e.key ? {...catalog.get(e.key), ...original[e.slot]} : catalog.get(e.key);
+}
+function planEntry(e) {
+  const item = activityFor(e);
+  const day = Math.floor(e.slot / 2);
+  const closures = alms.filter(a => a[4]===dayNames[day] && (item.description+' '+item.food).includes(a[0])).map(a=>a[0]);
+  const closed = closures.length ? '<p class="plan-warning">'+almLinks(closures.join(', '))+' hat laut Eintrag am '+dayNames[day]+' Ruhetag.</p>' : '';
+  const content = tourism(item.tourism)+'<p>'+almLinks(item.description)+'</p>'+
+    (item.food ? '<p><b>Einkehr</b> · '+almLinks(item.food)+'</p>' : '')+
+    (item.note ? '<p>'+almLinks(item.note)+'</p>' : '')+closed+
+    '<div class="links">'+item.links+'</div>'+item.detail;
+  return '<article class="slot'+(e.done?' plan-done':'')+'" data-entry="'+e.id+'"><h3>'+almLinks(item.name)+
+    (e.done?' <span class="tag plan-closed">✓ Abgeschlossen</span>':'')+'</h3>'+
+    '<div class="plan-tools"><button class="btn" type="button" data-do="done" aria-pressed="'+e.done+'">'+(e.done?'Wieder öffnen':'Abschließen')+
+    '</button><button class="btn" type="button" data-do="edit">Ändern</button></div>'+
+    (e.done?'<details><summary>Tourdetails ansehen</summary>'+content+'</details>':content)+'</article>';
+}
+function planHalf(slot, entries) {
+  return '<section class="plan-half" aria-label="'+halfLabel(slot)+'"><div class="plan-half-head"><b class="label">'+halfNames[slot%2]+
+    '</b><button class="btn" type="button" data-do="add" data-slot="'+slot+'">+ Tour einfügen</button></div>'+
+    (entries.length ? entries.map(planEntry).join('') : '<p class="plan-empty">Dieser Halbtag ist frei.</p>')+'</section>';
+}
+function bikeHint(entries) {
+  const bikes = entries.map(e=>routes.find(r=>r.id===e.key && r.type==='bike')).filter(Boolean);
+  if (bikes.length<2) return '';
+  const values = bikes.map(r=>[parseFloat(r.km.replace(',','.')),parseFloat(r.hm)]);
+  let msg = 'Mehrere E-Bike-Touren an diesem Tag. Die Teilstrecke zum Tauernhaus ist noch offen.';
+  if (values.every(([km,hm])=>Number.isFinite(km) && Number.isFinite(hm))) {
+    const km=values.reduce((sum,v)=>sum+v[0],0), hm=values.reduce((sum,v)=>sum+v[1],0);
+    msg='Zusammen '+km.toLocaleString('de-DE',{maximumFractionDigits:1})+' km und '+hm+' hm auf den Grundrouten, vor Hotelwegen und Varianten.';
+    if(km>30 || hm>1000) msg+=' Das überschreitet euer Tageslimit.';
+  }
+  return '<p class="plan-warning plan-day-hint">'+msg+' Euer Limit liegt bei 30 km und 1.000 hm.</p>';
+}
+const daysElement=document.getElementById('days');
+function renderPlan(showSlot) {
+  const open = new Set([...daysElement.querySelectorAll('.day[open]')].map(el=>Number(el.dataset.day)));
+  if (!daysElement.children.length) open.add(0);
+  if (Number.isInteger(showSlot)) open.add(Math.floor(showSlot/2));
+  daysElement.innerHTML=dayData.map((d,i)=>{
+    const morning=plan.filter(e=>e.slot===2*i), afternoon=plan.filter(e=>e.slot===2*i+1);
+    const entries=[...morning,...afternoon], finished=entries.filter(e=>e.done).length;
+    const standard=morning.length===1 && afternoon.length===1 && morning[0].key===baseKeys[2*i] && afternoon[0].key===baseKeys[2*i+1];
+    const title=standard?d[2]:entries.slice(0,2).map(e=>catalog.get(e.key).name).join(' & ')+(entries.length>2?' +'+(entries.length-2):'');
+    const subtitle=standard?d[3]:entries.length+' '+(entries.length===1?'Programmpunkt':'Programmpunkte');
+    const advice=almLinks(d[12])+(alternateDays[i].length?'<div class="links">'+alternateDays[i].map(n=>maplink(...n)).join('')+'</div>':'');
+    return '<details class="day" data-day="'+i+'" '+(open.has(i)?'open':'')+'><summary><div class="date">'+d[0]+'<span>'+d[1]+'</span></div>'+
+      '<div class="daytitle"><strong>'+(title||'Freier Tag')+'</strong><small>'+subtitle+(finished?' · '+finished+' abgeschlossen':'')+'</small></div></summary>'+
+      '<div class="content">'+bikeHint(entries)+'<div class="slots">'+planHalf(2*i,morning)+planHalf(2*i+1,afternoon)+'</div>'+
+      (standard?'<div class="alt"><b>Flexibel</b> · '+advice+'</div>':'<details class="alt plan-original"><summary>Alternativen aus dem ursprünglichen Tagesplan</summary>'+advice+'</details>')+'</div></details>';
+  }).join('');
+  updateToggleDays();
+}
+function updateToggleDays() {
+  const allOpen = daysElement.querySelectorAll('.day[open]').length === dayData.length;
+  document.getElementById('toggleDays').textContent=allOpen?'Alle Tage schließen':'Alle Tage öffnen';
+}
+daysElement.addEventListener('toggle', e => { if (e.target.matches('.day')) updateToggleDays(); }, true);
+const planDialog=document.getElementById('planDialog');
+const actionSelect=document.getElementById('planAction');
+const targetSelect=document.getElementById('planTarget');
+const applyButton=document.getElementById('planApply');
+const submitNames={add:'Einfügen',move:'Verschieben',swap:'Tauschen',replace:'Ersetzen',remove:'Entfernen'};
+let editing=null;
+function fillPlanChoices() {
+  const action=editing.id?actionSelect.value:'add';
+  const labels={add:'Tour oder Erlebnis',replace:'Neue Tour oder neues Erlebnis',move:'Zieltag und Tageszeit',swap:'Tauschen mit'};
+  document.getElementById('planTargetField').hidden=action==='remove';
+  document.getElementById('planTargetLabel').textContent=labels[action]||'';
+  targetSelect.replaceChildren();
+  if (action==='add' || action==='replace') {
+    const groups=new Map();
+    for (const [key,item] of catalog) {
+      if (action==='replace' && editing.key===key) continue;
+      if (!groups.has(item.group)) {
+        const group=document.createElement('optgroup'); group.label=item.group;
+        groups.set(item.group,group); targetSelect.append(group);
+      }
+      groups.get(item.group).append(new Option(item.name,key));
+    }
+  } else if (action==='move') {
+    for(let n=0;n<halfCount;n++) if(n!==editing.slot) targetSelect.add(new Option(halfLabel(n),String(n)));
+  } else if (action==='swap') {
+    for(let n=0;n<halfCount;n++) {
+      for(const e of plan.filter(p=>p.slot===n && p.id!==editing.id)) {
+        targetSelect.add(new Option(halfLabel(n)+' · '+activityFor(e).name+(e.done?' (abgeschlossen)':''),e.id));
+      }
+    }
+  }
+  if (targetSelect.options.length) {
+    const placeholder=new Option('Bitte auswählen','',true,true);placeholder.disabled=true;
+    targetSelect.prepend(placeholder);targetSelect.value='';
+  }
+  applyButton.textContent=submitNames[action];
+  applyButton.disabled=action!=='remove' && !targetSelect.value;
+}
+function editPlan(slot, entry) {
+  editing=entry?{...entry}:{slot};
+  document.getElementById('planDialogTitle').textContent=entry?'Programmpunkt ändern':'Tour einfügen';
+  document.getElementById('planContext').textContent=halfLabel(slot)+(entry?' · '+activityFor(entry).name:'');
+  document.getElementById('planActionField').hidden=!entry;
+  actionSelect.value='move';
+  actionSelect.querySelector('[value="replace"]').disabled=Boolean(entry?.done);
+  actionSelect.querySelector('[value="swap"]').disabled=plan.length<2;
+  fillPlanChoices();
+  planDialog.showModal();
+}
+actionSelect.addEventListener('change',fillPlanChoices);
+targetSelect.addEventListener('change',()=>{applyButton.disabled=!targetSelect.value;});
+document.getElementById('planCancel').onclick=()=>planDialog.close();
+planDialog.addEventListener('close',()=>{if(!planDialog.open) editing=null;});
+function applyPlanEdit(entries, action, source, target) {
+  const index=entries.findIndex(e=>e.id===source.id), entry=entries[index];
+  if(action!=='add' && (!entry || entry.key!==source.key || entry.slot!==source.slot || entry.done!==source.done)) return null;
+  let focusSlot=source.slot, focusId=source.id, focusAction='edit', message='';
+  if (action==='add') {
+    if(!catalog.has(target)) return null;
+    focusId=crypto.randomUUID();
+    entries.push({id:focusId, key:target, slot:source.slot, done:false});
+    message=catalog.get(target).name+' eingefügt';
+  } else if (action==='done') {
+    entry.done=!entry.done;focusAction='done';
+    message=catalog.get(entry.key).name+(entry.done?' abgeschlossen':' wieder geöffnet');
+  } else if (action==='move') {
+    focusSlot=Number(target);
+    if(target==='' || !Number.isInteger(focusSlot) || focusSlot<0 || focusSlot>=halfCount || focusSlot===entry.slot) return null;
+    entry.slot=focusSlot;entries.splice(index,1);entries.push(entry);message=catalog.get(entry.key).name+' verschoben';
+  } else if (action==='swap') {
+    const j=entries.findIndex(e=>e.id===target);
+    if(j<0 || j===index) return null;
+    const other=entries[j];focusSlot=other.slot;
+    other.slot=entry.slot;entry.slot=focusSlot;
+    entries[index]=other;entries[j]=entry;
+    message=catalog.get(entry.key).name+' und '+catalog.get(other.key).name+' getauscht';
+  } else if (action==='replace') {
+    if(!catalog.has(target) || entry.done) return null;
+    message=catalog.get(entry.key).name+' durch '+catalog.get(target).name+' ersetzt';
+    entry.key=target;
+  } else if (action==='remove') {
+    message=catalog.get(entry.key).name+' entfernt';entries.splice(index,1);focusId=null;
+  } else return null;
+  return {focusSlot,focusId,focusAction,message};
+}
+function submitPlan(action, source, target='') {
+  function commit() {
+    let entries;
+    try { entries=temporaryPlan?plan.map(e=>({...e})):readPlan(); }
+    catch { temporaryPlan=true;entries=plan.map(e=>({...e})); }
+    const result=applyPlanEdit(entries,action,source,target);
+    if(planDialog.open) planDialog.close();
+    if(!result) {
+      plan=entries;renderPlan();planStatus.textContent='Der Plan hat sich geändert. Bitte wählt den Programmpunkt erneut aus.';return;
+    }
+    try { localStorage.setItem(planStore,JSON.stringify(entries));temporaryPlan=false; }
+    catch { temporaryPlan=true; }
+    plan=entries;renderPlan(result.focusSlot);
+    planStatus.textContent=result.message+' · '+halfLabel(result.focusSlot)+'.'+(temporaryPlan?' Nur für diese Sitzung gespeichert.':'');
+    const selector=result.focusId?'[data-entry="'+result.focusId+'"] [data-do="'+result.focusAction+'"]':'[data-do="add"][data-slot="'+result.focusSlot+'"]';
+    const focus=daysElement.querySelector(selector);
+    if(focus) focus.focus({preventScroll:action==='done'});
+  }
+  // Serialize changes to the same browser plan across tabs where supported.
+  if(navigator.locks) navigator.locks.request(planStore,commit); else commit();
+}
+document.getElementById('planForm').addEventListener('submit',e=>{
+  e.preventDefault();if(!editing || applyButton.disabled) return;
+  const action=editing.id?actionSelect.value:'add';
+  applyButton.disabled=true;submitPlan(action,{...editing},targetSelect.value);
+});
+daysElement.addEventListener('click',e=>{
+  const button=e.target.closest('button[data-do]'); if(!button) return;
+  if(button.dataset.do==='add') {editPlan(Number(button.dataset.slot));return;}
+  const entry=plan.find(p=>p.id===button.closest('[data-entry]').dataset.entry);
+  if(!entry) return;
+  if(button.dataset.do==='done') submitPlan('done',{...entry});
+  else editPlan(entry.slot,entry);
+});
+window.addEventListener('storage',e=>{
+  if(e.key!==planStore && e.key!==null) return;
+  try { plan=readPlan();temporaryPlan=false; } catch {return;}
+  if(planDialog.open) planDialog.close();
+  renderPlan();planStatus.textContent='Der Tagesplan wurde in einem anderen Tab aktualisiert.';
+});
+renderPlan();
 function filters(id,selector,attr){document.getElementById(id).addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;let val=b.dataset[attr];document.querySelectorAll('#'+id+' button').forEach(x=>{x.classList.toggle('active',x===b)});document.querySelectorAll(selector).forEach(x=>x.classList.toggle('hidden',val!=='all'&&!x.dataset[attr].split(' ').includes(val)))})}
 filters('routeFilters','.route','type');filters('almFilters','.alm','val');
 function revealAlm(hash){if(!hash.startsWith('#alm-'))return;const target=document.getElementById(hash.slice(1));if(!target)return;document.querySelectorAll('.alm').forEach(x=>{x.classList.remove('hidden','is-highlighted')});document.querySelectorAll('#almFilters button').forEach(b=>b.classList.toggle('active',b.dataset.val==='all'));target.classList.add('is-highlighted');target.scrollIntoView({block:'start',behavior:'smooth'});target.focus({preventScroll:true})}
